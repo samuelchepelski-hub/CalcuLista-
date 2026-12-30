@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230D9488'/%3E%3Cpath d='M25 32h10l6 28h28l6-20H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='72' r='5' fill='%23FB923C'/%3E%3Ccircle cx='66' cy='72' r='5' fill='%23FB923C'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230D9488'/%3E%3Cpath d='M25 32h10l6 28h28l6-20H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='72' r='5' fill='%23FB923C'/%3E%3Ccircle cx='66' cy='72' r='5' fill='%23FB923C'/%3E%3C/svg%3E">
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ListaCalc - Lista de Compras Inteligente</title>
@@ -34,21 +31,21 @@
             mintborder: '#D6EDE5',
             mintsoft: '#E6F5F0',
             brand: {
-              DEFAULT: '#14B8A6', // teal suave
-              dark: '#0D9488',    // teal médio
-              deep: '#0F766E',    // hover
+              DEFAULT: '#14B8A6',
+              dark: '#0D9488',
+              deep: '#0F766E',
               light: '#CCFBF1',
             },
             coral: {
-              DEFAULT: '#F97316', // coral/pêssego suave
+              DEFAULT: '#F97316',
               hover: '#EA580C',
               soft: '#FFF7ED',
               border: '#FED7AA',
               text: '#C2410C',
             },
             ink: {
-              DEFAULT: '#1E293B', // cinza-ardósia escuro
-              muted: '#64748B',   // secundário
+              DEFAULT: '#1E293B',
+              muted: '#64748B',
             }
           }
         }
@@ -63,12 +60,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Melhora o toque em telas móveis */
     button, input[type="checkbox"], label {
       touch-action: manipulation;
     }
 
-    /* Remove setinhas padrão de inputs numéricos */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -78,22 +73,14 @@
       -moz-appearance: textfield;
     }
 
-    /* Animação suave ao adicionar item ou abrir modal */
     @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .animate-item-in {
       animation: fadeSlideIn 0.22s ease-out forwards;
     }
 
-    /* Sombras leves e modernas */
     .card-shadow {
       box-shadow: 0 2px 12px -2px rgba(13, 148, 136, 0.08), 0 1px 3px rgba(30, 41, 59, 0.04);
     }
@@ -109,23 +96,17 @@
   <header class="sticky top-0 z-30 bg-gradient-to-r from-brand-dark to-brand text-white shadow-md">
     <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Ícone SVG: Carrinho de compras + Calculadora -->
         <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 shadow-inner">
           <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ícone ListaCalc">
-            <!-- Carrinho -->
             <path d="M9 16h7l5.5 23.5h26.5l5.5-17.5H20" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Corpo da calculadora dentro do cesto -->
             <rect x="24" y="18" width="21" height="18" rx="3.5" fill="#FFFFFF"/>
-            <!-- Visor da calculadora -->
             <rect x="27" y="21" width="15" height="4.5" rx="1.2" fill="#14B8A6"/>
-            <!-- Teclas -->
             <circle cx="29.5" cy="29.5" r="1.6" fill="#F97316"/>
             <circle cx="34.5" cy="29.5" r="1.6" fill="#0D9488"/>
             <circle cx="39.5" cy="29.5" r="1.6" fill="#0D9488"/>
             <circle cx="29.5" cy="33.3" r="1.6" fill="#0D9488"/>
             <circle cx="34.5" cy="33.3" r="1.6" fill="#0D9488"/>
             <circle cx="39.5" cy="33.3" r="1.6" fill="#F97316"/>
-            <!-- Rodas do carrinho -->
             <circle cx="25" cy="48" r="4.2" fill="#FFF7ED"/>
             <circle cx="44" cy="48" r="4.2" fill="#FFF7ED"/>
           </svg>
@@ -136,7 +117,6 @@
         </div>
       </div>
 
-      <!-- Botão Limpar Lista -->
       <button
         id="btnClearList"
         type="button"
@@ -162,7 +142,6 @@
           Adicionar item
         </span>
 
-        <!-- Seletor Unidade / Peso (Kg) -->
         <div class="inline-flex p-1 rounded-xl bg-mintbg border border-mintborder" role="group" aria-label="Tipo de cobrança">
           <button
             type="button"
@@ -182,7 +161,6 @@
       </div>
 
       <form id="addItemForm" class="space-y-3" autocomplete="off">
-        <!-- Nome do produto -->
         <div>
           <label for="itemName" class="sr-only">Nome do produto</label>
           <input
@@ -195,7 +173,6 @@
           />
         </div>
 
-        <!-- Campos de Preço e Quantidade/Peso -->
         <div class="grid grid-cols-12 gap-2.5">
           <div class="col-span-6">
             <label id="priceLabel" for="itemPrice" class="block text-[11px] font-semibold text-ink-muted mb-1 ml-1">
@@ -242,7 +219,6 @@
           </div>
         </div>
 
-        <!-- Prévia em tempo real do subtotal ao digitar -->
         <div id="addPreview" class="hidden text-xs font-semibold text-brand-dark bg-mintsoft border border-mintborder rounded-xl px-3 py-2 flex items-center justify-between">
           <span id="addPreviewText">Subtotal deste item:</span>
           <span id="addPreviewValue" class="font-extrabold text-sm">R$ 0,00</span>
@@ -261,9 +237,7 @@
     </div>
 
     <!-- LISTA DE ITENS -->
-    <section id="itemsContainer" class="space-y-2.5" aria-live="polite">
-      <!-- Renderizado via JavaScript -->
-    </section>
+    <section id="itemsContainer" class="space-y-2.5" aria-live="polite"></section>
 
     <!-- ESTADO VAZIO -->
     <div id="emptyState" class="hidden text-center py-12 px-6 bg-white/80 border border-dashed border-mintborder rounded-2xl">
@@ -278,9 +252,9 @@
 
   </main>
 
-  <!-- RODAPÉ FIXO COM TOTAL PARCIAL -->
+  <!-- RODAPÉ FIXO COM TOTAL PARCIAL + BOTÃO WHATSAPP -->
   <footer class="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-r from-brand-dark to-brand text-white footer-shadow border-t border-white/20">
-    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-teal-50 flex items-center gap-1.5">
           <span>Total parcial</span>
@@ -291,8 +265,22 @@
         </div>
       </div>
 
-      <div class="text-right">
-        <div id="footerTotal" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums leading-none">
+      <div class="flex items-center gap-2.5">
+        <button
+          id="btnWhatsApp"
+          type="button"
+          onclick="enviarWhatsApp()"
+          class="h-10 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition shrink-0"
+          title="Enviar lista no WhatsApp"
+          aria-label="Enviar lista no WhatsApp"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/>
+          </svg>
+          <span>Whats</span>
+        </button>
+
+        <div id="footerTotal" class="text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums leading-none whitespace-nowrap">
           R$ 0,00
         </div>
       </div>
@@ -336,15 +324,8 @@
   </div>
 
   <script>
-    /**
-     * ListaCalc - Lista de compras de mercado com calculadora em tempo real
-     * Paleta: Teal suave (#14B8A6 / #0D9488) + Coral/Pêssego (#F97316) + Fundo #F2FAF7
-     * Comportamento mobile: Recolhimento automático do teclado ao adicionar ou tocar fora.
-     */
-
     const STORAGE_KEY = 'listacalc_items_v2';
 
-    // Itens de exemplo carregados apenas quando o localStorage estiver vazio
     const DEFAULT_ITEMS = [
       { id: 'ex-1', name: 'Arroz', mode: 'un', price: 2.99, qty: 2, checked: false },
       { id: 'ex-2', name: 'Feijão', mode: 'un', price: 3.99, qty: 1, checked: false },
@@ -352,11 +333,10 @@
     ];
 
     let items = [];
-    let currentMode = 'un'; // 'un' ou 'kg'
+    let currentMode = 'un';
     let modalCallback = null;
     let toastTimer = null;
 
-    // Referências de DOM
     const modeUnBtn = document.getElementById('modeUnBtn');
     const modeKgBtn = document.getElementById('modeKgBtn');
     const priceLabel = document.getElementById('priceLabel');
@@ -385,7 +365,6 @@
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
 
-    // Fecha o teclado do celular removendo o foco do input ativo
     function dismissKeyboard() {
       const active = document.activeElement;
       if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
@@ -393,7 +372,6 @@
       }
     }
 
-    // Recolhe o teclado ao tocar/clicar em qualquer área vazia fora dos inputs
     document.addEventListener('pointerdown', (e) => {
       const target = e.target;
       if (
@@ -406,91 +384,82 @@
       }
     });
 
-    // Converte string digitada (aceita vírgula ou ponto) para número seguro
     function parseLocaleNumber(value) {
       if (value === null || value === undefined) return 0;
       const cleaned = String(value)
         .trim()
         .replace(/R\$/gi, '')
         .replace(/\s+/g, '')
-        .replace(/\.(?=\d{3}(?:[,.]|$))/g, '')
+        .replace(/\./g, '')
         .replace(',', '.');
+      // Fallback caso o usuário use ponto como decimal (ex: 4.99)
+      if (!String(value).includes(',') && String(value).includes('.')) {
+        const direct = parseFloat(String(value).replace(/[^\d.]/g, ''));
+        return isNaN(direct) ? 0 : direct;
+      }
       const num = parseFloat(cleaned);
-      return Number.isFinite(num) && num >= 0 ? num : 0;
+      return isNaN(num) ? 0 : num;
     }
 
-    // Formata número como moeda brasileira (ex: R$ 9,97)
     function formatBRL(value) {
-      const safe = Number.isFinite(value) ? value : 0;
-      return safe.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    // Formata preço para exibir dentro do campo de input (ex: 4,99)
-    function formatInputDecimal(value, decimals = 2) {
-      const safe = Number.isFinite(value) ? value : 0;
-      return safe.toFixed(decimals).replace('.', ',');
+    function formatQty(val) {
+      return Number(val).toString().replace('.', ',');
     }
 
-    // Formata peso em kg de forma amigável (ex: 0,5 ou 1,25)
-    function formatWeight(value) {
-      const safe = Number.isFinite(value) ? value : 0;
-      return Number(safe.toFixed(3)).toString().replace('.', ',');
-    }
-
-    // Carrega dados do localStorage com tratamento de erro
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === null) {
-          items = [...DEFAULT_ITEMS];
-          saveItems();
-        } else {
-          const parsed = JSON.parse(raw);
-          items = Array.isArray(parsed) ? parsed : [];
-        }
-      } catch (err) {
-        console.error('Erro ao ler localStorage:', err);
-        items = [...DEFAULT_ITEMS];
-      }
-    }
-
-    // Salva lista no localStorage
-    function saveItems() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      } catch (err) {
-        console.error('Erro ao salvar localStorage:', err);
-      }
-    }
-
-    // Exibe mensagem rápida (toast)
-    function showToast(message) {
-      toastText.textContent = message;
+    function showToast(msg) {
+      toastText.textContent = msg;
       toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 1800);
+      }, 1900);
     }
 
-    // Abre modal de confirmação personalizado
-    function openConfirmModal(title, message, onConfirm, confirmLabel = 'Confirmar') {
-      dismissKeyboard();
+    function openModal(title, message, onConfirm) {
       modalTitle.textContent = title;
       modalMessage.textContent = message;
-      modalConfirmBtn.textContent = confirmLabel;
       modalCallback = onConfirm;
       confirmModal.classList.remove('hidden');
       confirmModal.classList.add('flex');
     }
 
-    function closeConfirmModal() {
+    function closeModal() {
       confirmModal.classList.add('hidden');
       confirmModal.classList.remove('flex');
       modalCallback = null;
     }
 
-    // Alterna entre modo Unidade e Peso (Kg) no formulário de adição
+    modalCancelBtn.addEventListener('click', closeModal);
+    modalConfirmBtn.addEventListener('click', () => {
+      if (typeof modalCallback === 'function') modalCallback();
+      closeModal();
+    });
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      items = [...DEFAULT_ITEMS];
+    }
+
     function setMode(mode) {
       currentMode = mode;
       if (mode === 'un') {
@@ -498,405 +467,232 @@
         modeKgBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-ink-muted hover:text-ink';
         priceLabel.textContent = 'Preço unit. (R$)';
         qtyLabel.textContent = 'Qtd.';
+        itemNameInput.placeholder = 'Ex: Arroz, Leite, Café...';
         itemQtyInput.value = '1';
         itemQtyInput.placeholder = '1';
-        itemNameInput.placeholder = 'Ex: Arroz, Leite, Café...';
       } else {
         modeKgBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-coral text-white shadow-sm';
         modeUnBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-ink-muted hover:text-ink';
         priceLabel.textContent = 'Preço do Kg (R$/kg)';
         qtyLabel.textContent = 'Peso (kg)';
+        itemNameInput.placeholder = 'Ex: Laranja, Banana, Tomate...';
         itemQtyInput.value = '0,5';
         itemQtyInput.placeholder = '0,5';
-        itemNameInput.placeholder = 'Ex: Laranja, Banana, Carne...';
       }
-      updateAddPreview();
+      updatePreview();
     }
 
-    // Atualiza a prévia de subtotal no formulário de adição
-    function updateAddPreview() {
+    modeUnBtn.addEventListener('click', () => setMode('un'));
+    modeKgBtn.addEventListener('click', () => setMode('kg'));
+
+    function updatePreview() {
       const price = parseLocaleNumber(itemPriceInput.value);
       const qty = parseLocaleNumber(itemQtyInput.value);
+      const subtotal = price * qty;
       if (price > 0 && qty > 0) {
-        const sub = price * qty;
+        addPreview.classList.remove('hidden');
         addPreviewText.textContent = currentMode === 'kg'
-          ? `${formatWeight(qty)} kg × ${formatBRL(price)}/kg =`
-          : `${qty} un × ${formatBRL(price)} =`;
-        addPreviewValue.textContent = formatBRL(sub);
-        addPreview.className = currentMode === 'kg'
-          ? 'text-xs font-semibold text-coral-text bg-coral-soft border border-coral-border rounded-xl px-3 py-2 flex items-center justify-between'
-          : 'text-xs font-semibold text-brand-dark bg-mintsoft border border-mintborder rounded-xl px-3 py-2 flex items-center justify-between';
+          ? `${formatQty(qty)} kg × ${formatBRL(price)}/kg:`
+          : `${formatQty(qty)}× ${formatBRL(price)}:`;
+        addPreviewValue.textContent = formatBRL(subtotal);
       } else {
         addPreview.classList.add('hidden');
       }
     }
 
-    // Atualiza somente os totais no rodapé e badge
-    function updateTotalsOnly() {
-      let total = 0;
-      let checkedCount = 0;
+    itemPriceInput.addEventListener('input', updatePreview);
+    itemQtyInput.addEventListener('input', updatePreview);
 
-      for (const item of items) {
-        total += (Number(item.price) || 0) * (Number(item.qty) || 0);
-        if (item.checked) checkedCount++;
-      }
-
-      listCountBadge.textContent = items.length;
-      footerTotal.textContent = formatBRL(total);
-      footerItemCount.textContent = items.length === 1 ? '1 item' : `${items.length} itens`;
-      footerCheckedCount.textContent = `${checkedCount} no carrinho`;
-    }
-
-    // Escapa HTML para segurança
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // Renderiza toda a lista de compras
-    function renderList() {
+    function renderItems() {
       itemsContainer.innerHTML = '';
 
       if (items.length === 0) {
         emptyState.classList.remove('hidden');
       } else {
         emptyState.classList.add('hidden');
-
-        items.forEach((item) => {
-          const subtotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
-          const isKg = item.mode === 'kg';
-
-          const card = document.createElement('article');
-          card.className = `bg-white rounded-2xl border ${item.checked ? 'border-brand/35 bg-mintsoft/50' : 'border-mintborder'} card-shadow p-3.5 transition animate-item-in`;
-          card.dataset.id = item.id;
-
-          card.innerHTML = `
-            <div class="flex items-start gap-3">
-              <!-- Checkbox de item no carrinho -->
-              <label class="mt-0.5 relative flex items-center cursor-pointer shrink-0 p-1 -m-1">
-                <input
-                  type="checkbox"
-                  class="item-check peer sr-only"
-                  ${item.checked ? 'checked' : ''}
-                  aria-label="Marcar ${escapeHTML(item.name)} como no carrinho"
-                />
-                <span class="w-6 h-6 rounded-lg border-2 border-mintborder bg-mintbg peer-checked:bg-brand peer-checked:border-brand flex items-center justify-center transition">
-                  <svg class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                  </svg>
-                </span>
-              </label>
-
-              <!-- Conteúdo do card -->
-              <div class="flex-1 min-w-0">
-                <!-- Linha superior: Nome, badge e excluir -->
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <h3 class="item-title text-base font-bold truncate ${item.checked ? 'line-through text-ink-muted/65' : 'text-ink'}">
-                      ${escapeHTML(item.name)}
-                    </h3>
-                    <span class="shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide ${
-                      isKg
-                        ? 'bg-coral-soft text-coral-text border border-coral-border'
-                        : 'bg-mintsoft text-brand-dark border border-mintborder'
-                    }">
-                      ${isKg ? 'KG' : 'UN'}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    class="item-delete p-1.5 -m-1.5 rounded-lg text-ink-muted/55 hover:text-red-500 hover:bg-red-50 transition"
-                    aria-label="Remover ${escapeHTML(item.name)}"
-                    title="Excluir item"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <!-- Linha inferior: Preço editável + Controle (-/+ ou Peso) + Subtotal -->
-                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <!-- Campo de preço editável -->
-                    <div class="flex items-center bg-mintbg border border-mintborder rounded-xl px-2 py-1 focus-within:ring-2 focus-within:ring-brand focus-within:bg-white transition">
-                      <span class="text-[11px] font-bold text-ink-muted mr-1">R$</span>
-                      <input
-                        type="text"
-                        inputmode="decimal"
-                        enterkeyhint="done"
-                        class="item-price-input w-14 bg-transparent text-sm font-bold text-ink focus:outline-none tabular-nums"
-                        value="${formatInputDecimal(item.price, 2)}"
-                        aria-label="Preço de ${escapeHTML(item.name)}"
-                      />
-                      ${isKg ? '<span class="text-[10px] font-bold text-coral-text ml-0.5">/kg</span>' : ''}
-                    </div>
-
-                    ${
-                      isKg
-                        ? `
-                          <!-- Campo de peso editável em kg -->
-                          <div class="flex items-center bg-coral-soft border border-coral-border rounded-xl px-2 py-1 focus-within:ring-2 focus-within:ring-coral focus-within:bg-white transition">
-                            <input
-                              type="text"
-                              inputmode="decimal"
-                              enterkeyhint="done"
-                              class="item-weight-input w-12 bg-transparent text-sm font-bold text-center text-coral-text focus:outline-none tabular-nums"
-                              value="${formatWeight(item.qty)}"
-                              aria-label="Peso em kg de ${escapeHTML(item.name)}"
-                            />
-                            <span class="text-[11px] font-bold text-coral-text ml-0.5">kg</span>
-                          </div>
-                        `
-                        : `
-                          <!-- Botões - e + para Unidade -->
-                          <div class="inline-flex items-center bg-mintbg border border-mintborder rounded-xl p-0.5">
-                            <button
-                              type="button"
-                              class="btn-dec w-9 h-8 rounded-lg bg-white hover:bg-mintsoft active:scale-90 text-brand-dark font-extrabold text-lg flex items-center justify-center shadow-sm transition"
-                              aria-label="Diminuir quantidade de ${escapeHTML(item.name)}"
-                            >−</button>
-                            <span class="item-qty-display w-8 text-center text-sm font-extrabold text-ink tabular-nums">${item.qty}</span>
-                            <button
-                              type="button"
-                              class="btn-inc w-9 h-8 rounded-lg bg-brand hover:bg-brand-dark active:scale-90 text-white font-extrabold text-lg flex items-center justify-center shadow-sm transition"
-                              aria-label="Aumentar quantidade de ${escapeHTML(item.name)}"
-                            >+</button>
-                          </div>
-                        `
-                    }
-                  </div>
-
-                  <!-- Subtotal individual -->
-                  <div class="text-right ml-auto">
-                    <span class="item-subtotal text-sm font-extrabold text-brand-dark tabular-nums">
-                      ${formatBRL(subtotal)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-
-          // Eventos do card
-          const checkbox = card.querySelector('.item-check');
-          const titleEl = card.querySelector('.item-title');
-          const deleteBtn = card.querySelector('.item-delete');
-          const priceInput = card.querySelector('.item-price-input');
-          const subtotalEl = card.querySelector('.item-subtotal');
-
-          // Marcar/desmarcar no carrinho
-          checkbox.addEventListener('change', () => {
-            dismissKeyboard();
-            item.checked = checkbox.checked;
-            if (item.checked) {
-              titleEl.classList.add('line-through', 'text-ink-muted/65');
-              titleEl.classList.remove('text-ink');
-              card.classList.add('border-brand/35', 'bg-mintsoft/50');
-              card.classList.remove('border-mintborder');
-            } else {
-              titleEl.classList.remove('line-through', 'text-ink-muted/65');
-              titleEl.classList.add('text-ink');
-              card.classList.remove('border-brand/35', 'bg-mintsoft/50');
-              card.classList.add('border-mintborder');
-            }
-            saveItems();
-            updateTotalsOnly();
-          });
-
-          // Excluir item
-          deleteBtn.addEventListener('click', () => {
-            dismissKeyboard();
-            items = items.filter((i) => i.id !== item.id);
-            saveItems();
-            renderList();
-            showToast('Item removido');
-          });
-
-          // Edição de preço em tempo real + fechar teclado no Enter
-          priceInput.addEventListener('input', () => {
-            item.price = parseLocaleNumber(priceInput.value);
-            subtotalEl.textContent = formatBRL(item.price * item.qty);
-            saveItems();
-            updateTotalsOnly();
-          });
-
-          priceInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              dismissKeyboard();
-            }
-          });
-
-          priceInput.addEventListener('blur', () => {
-            priceInput.value = formatInputDecimal(item.price, 2);
-          });
-
-          if (isKg) {
-            // Edição de peso (kg) em tempo real + fechar teclado no Enter
-            const weightInput = card.querySelector('.item-weight-input');
-            weightInput.addEventListener('input', () => {
-              item.qty = parseLocaleNumber(weightInput.value);
-              subtotalEl.textContent = formatBRL(item.price * item.qty);
-              saveItems();
-              updateTotalsOnly();
-            });
-            weightInput.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                dismissKeyboard();
-              }
-            });
-            weightInput.addEventListener('blur', () => {
-              weightInput.value = formatWeight(item.qty);
-            });
-          } else {
-            // Botões - e + para unidade
-            const btnDec = card.querySelector('.btn-dec');
-            const btnInc = card.querySelector('.btn-inc');
-            const qtyDisplay = card.querySelector('.item-qty-display');
-
-            btnInc.addEventListener('click', () => {
-              dismissKeyboard();
-              item.qty = (Number(item.qty) || 0) + 1;
-              qtyDisplay.textContent = item.qty;
-              subtotalEl.textContent = formatBRL(item.price * item.qty);
-              saveItems();
-              updateTotalsOnly();
-            });
-
-            btnDec.addEventListener('click', () => {
-              dismissKeyboard();
-              if (item.qty > 1) {
-                item.qty = item.qty - 1;
-                qtyDisplay.textContent = item.qty;
-                subtotalEl.textContent = formatBRL(item.price * item.qty);
-                saveItems();
-                updateTotalsOnly();
-              } else {
-                openConfirmModal(
-                  'Remover item?',
-                  `Deseja remover "${item.name}" da sua lista de compras?`,
-                  () => {
-                    items = items.filter((i) => i.id !== item.id);
-                    saveItems();
-                    renderList();
-                    showToast('Item removido');
-                  },
-                  'Remover'
-                );
-              }
-            });
-          }
-
-          itemsContainer.appendChild(card);
-        });
       }
 
-      updateTotalsOnly();
-    }
+      let total = 0;
+      let checkedCount = 0;
 
-    // Eventos globais
-    modeUnBtn.addEventListener('click', () => {
-      dismissKeyboard();
-      setMode('un');
-    });
+      items.forEach((item) => {
+        const subtotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+        total += subtotal;
+        if (item.checked) checkedCount++;
 
-    modeKgBtn.addEventListener('click', () => {
-      dismissKeyboard();
-      setMode('kg');
-    });
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border ${item.checked ? 'border-brand/40 bg-mintsoft/50 opacity-80' : 'border-mintborder'} card-shadow p-3.5 animate-item-in transition`;
 
-    itemPriceInput.addEventListener('input', updateAddPreview);
-    itemQtyInput.addEventListener('input', updateAddPreview);
+        const badge = item.mode === 'kg'
+          ? '<span class="px-1.5 py-0.5 rounded-md bg-coral-soft text-coral-text border border-coral-border text-[10px] font-bold">KG</span>'
+          : '<span class="px-1.5 py-0.5 rounded-md bg-mintsoft text-brand-dark border border-mintborder text-[10px] font-bold">UN</span>';
 
-    // Pressionar Enter em qualquer input do formulário fecha o teclado (ou envia se já tiver nome)
-    [itemNameInput, itemPriceInput, itemQtyInput].forEach((input) => {
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          if (itemNameInput.value.trim()) {
-            addItemForm.requestSubmit();
-          } else {
-            dismissKeyboard();
-          }
-        }
+        const qtyControls = item.mode === 'kg'
+          ? `<div class="flex items-center gap-1.5">
+               <input type="text" inputmode="decimal" value="${formatQty(item.qty)}" data-action="weight" data-id="${item.id}" class="w-16 px-2 py-1 rounded-lg bg-mintbg border border-mintborder text-xs font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-coral" aria-label="Peso em kg"/>
+               <span class="text-[11px] font-bold text-ink-muted">kg</span>
+             </div>`
+          : `<div class="inline-flex items-center gap-1.5 bg-mintbg border border-mintborder rounded-xl p-1">
+               <button type="button" data-action="dec" data-id="${item.id}" class="w-7 h-7 rounded-lg bg-white text-ink font-extrabold text-base flex items-center justify-center shadow-sm active:scale-95">−</button>
+               <span class="min-w-[24px] text-center text-sm font-extrabold tabular-nums text-ink">${item.qty}</span>
+               <button type="button" data-action="inc" data-id="${item.id}" class="w-7 h-7 rounded-lg bg-brand text-white font-extrabold text-base flex items-center justify-center shadow-sm active:scale-95">+</button>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" ${item.checked ? 'checked' : ''} data-action="toggle" data-id="${item.id}" class="mt-0.5 w-5 h-5 rounded-md accent-brand-dark shrink-0 cursor-pointer"/>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold text-ink truncate ${item.checked ? 'line-through text-ink-muted' : ''}">${item.name}</span>
+                  ${badge}
+                </div>
+                <div class="text-[11px] text-ink-muted font-medium mt-0.5">
+                  ${item.mode === 'kg' ? `${formatBRL(item.price)} / kg` : `${formatBRL(item.price)} cada`}
+                </div>
+              </div>
+            </label>
+
+            <button type="button" data-action="remove" data-id="${item.id}" class="p-1.5 rounded-lg text-ink-muted/70 hover:text-coral hover:bg-coral-soft transition" aria-label="Remover ${item.name}">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-mintborder/70 flex items-center justify-between gap-2">
+            ${qtyControls}
+            <div class="text-right">
+              <div class="text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Subtotal</div>
+              <div class="text-base font-extrabold text-brand-deep tabular-nums">${formatBRL(subtotal)}</div>
+            </div>
+          </div>
+        `;
+
+        itemsContainer.appendChild(card);
       });
-    });
+
+      listCountBadge.textContent = items.length;
+      footerItemCount.textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
+      footerCheckedCount.textContent = `${checkedCount} no carrinho`;
+      footerTotal.textContent = formatBRL(total);
+    }
 
     addItemForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = itemNameInput.value.trim();
-      if (!name) {
-        itemNameInput.focus();
-        return;
-      }
+      if (!name) return;
 
       const price = parseLocaleNumber(itemPriceInput.value);
-      let qty = parseLocaleNumber(itemQtyInput.value);
-      if (qty <= 0) {
-        qty = currentMode === 'kg' ? 0.5 : 1;
-      }
+      const qty = parseLocaleNumber(itemQtyInput.value) || (currentMode === 'kg' ? 0.5 : 1);
 
-      const newItem = {
-        id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      items.unshift({
+        id: 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         name,
         mode: currentMode,
         price,
         qty,
         checked: false
-      };
+      });
 
-      items.unshift(newItem);
       saveItems();
-      renderList();
+      renderItems();
 
-      // Reseta formulário mantendo o modo atual
       itemNameInput.value = '';
       itemPriceInput.value = '';
       itemQtyInput.value = currentMode === 'kg' ? '0,5' : '1';
       addPreview.classList.add('hidden');
-
-      // Fecha o teclado automaticamente para liberar a visualização da lista
       dismissKeyboard();
-      showToast(`"${name}" adicionado!`);
+      showToast(`${name} adicionado!`);
+    });
+
+    itemsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      if (action === 'inc') {
+        items[idx].qty = Number(items[idx].qty) + 1;
+      } else if (action === 'dec') {
+        if (items[idx].qty > 1) items[idx].qty = Number(items[idx].qty) - 1;
+      } else if (action === 'remove') {
+        const removed = items[idx].name;
+        items.splice(idx, 1);
+        showToast(`${removed} removido`);
+      }
+
+      saveItems();
+      renderItems();
+    });
+
+    itemsContainer.addEventListener('change', (e) => {
+      const el = e.target;
+      const id = el.dataset.id;
+      const action = el.dataset.action;
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      if (action === 'toggle') {
+        items[idx].checked = el.checked;
+        saveItems();
+        renderItems();
+      } else if (action === 'weight') {
+        const w = parseLocaleNumber(el.value);
+        if (w > 0) {
+          items[idx].qty = w;
+          saveItems();
+          renderItems();
+        }
+      }
     });
 
     btnClearList.addEventListener('click', () => {
-      dismissKeyboard();
-      if (items.length === 0) {
-        showToast('A lista já está vazia');
-        return;
-      }
-      openConfirmModal(
-        'Limpar toda a lista?',
-        'Todos os itens serão apagados para você começar uma nova compra.',
+      if (items.length === 0) return;
+      openModal(
+        'Limpar lista',
+        'Tem certeza que deseja apagar todos os itens da sua lista de compras?',
         () => {
           items = [];
           saveItems();
-          renderList();
+          renderItems();
           showToast('Lista limpa!');
-        },
-        'Limpar tudo'
+        }
       );
     });
 
-    modalCancelBtn.addEventListener('click', closeConfirmModal);
-    modalConfirmBtn.addEventListener('click', () => {
-      const cb = modalCallback;
-      closeConfirmModal();
-      if (typeof cb === 'function') cb();
-    });
-    confirmModal.addEventListener('click', (e) => {
-      if (e.target === confirmModal) closeConfirmModal();
-    });
+    // Envia a lista formatada para o WhatsApp
+    function enviarWhatsApp() {
+      if (!items.length) {
+        showToast('Adicione itens antes de enviar!');
+        return;
+      }
 
-    // Inicialização
+      let texto = '*🛒 Lista de Compras (ListaCalc)*\n\n';
+      let total = 0;
+
+      items.forEach((item) => {
+        const subtotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+        total += subtotal;
+
+        const status = item.checked ? '✅' : '▫️';
+        const detalhe = item.mode === 'kg'
+          ? `${formatQty(item.qty)} kg × ${formatBRL(item.price)}/kg`
+          : `${formatQty(item.qty)}× ${formatBRL(item.price)}`;
+
+        texto += `${status} *${item.name}* — ${detalhe} = ${formatBRL(subtotal)}\n`;
+      });
+
+      texto += `\n*Total parcial: ${formatBRL(total)}*`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
     loadItems();
-    renderList();
+    renderItems();
   </script>
 </body>
 </html>
-```
