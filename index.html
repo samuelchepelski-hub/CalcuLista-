@@ -1,0 +1,900 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ListaCalc - Lista de Compras Inteligente</title>
+  <meta name="theme-color" content="#0D9488">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ListaCalc">
+
+  <!-- Favicon SVG misturando carrinho de compras + calculadora -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Cpath d='M11 17h6l5 22h25l5-16H20' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='24' y='20' width='20' height='16' rx='3' fill='%23FFFFFF'/%3E%3Crect x='27' y='23' width='14' height='4' rx='1' fill='%2314B8A6'/%3E%3Ccircle cx='29' cy='30.5' r='1.5' fill='%23F97316'/%3E%3Ccircle cx='34' cy='30.5' r='1.5' fill='%230D9488'/%3E%3Ccircle cx='39' cy='30.5' r='1.5' fill='%230D9488'/%3E%3Ccircle cx='29' cy='34' r='1.5' fill='%230D9488'/%3E%3Ccircle cx='34' cy='34' r='1.5' fill='%230D9488'/%3E%3Ccircle cx='39' cy='34' r='1.5' fill='%23F97316'/%3E%3Ccircle cx='26' cy='47' r='4' fill='%23FFF7ED'/%3E%3Ccircle cx='44' cy='47' r='4' fill='%23FFF7ED'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230D9488'/%3E%3Cpath d='M32 48h17l14 62h70l14-45H57' fill='none' stroke='%23FFFFFF' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='67' y='56' width='56' height='45' rx='8' fill='%23FFFFFF'/%3E%3Crect x='76' y='64' width='38' height='12' rx='3' fill='%2314B8A6'/%3E%3Ccircle cx='81' cy='85' r='4' fill='%23F97316'/%3E%3Ccircle cx='95' cy='85' r='4' fill='%230D9488'/%3E%3Ccircle cx='109' cy='85' r='4' fill='%230D9488'/%3E%3Ccircle cx='81' cy='95' r='4' fill='%230D9488'/%3E%3Ccircle cx='95' cy='95' r='4' fill='%230D9488'/%3E%3Ccircle cx='109' cy='95' r='4' fill='%23F97316'/%3E%3Ccircle cx='73' cy='133' r='11' fill='%23FFF7ED'/%3E%3Ccircle cx='124' cy='133' r='11' fill='%23FFF7ED'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS e Fonte Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            mintbg: '#F2FAF7',
+            mintborder: '#D6EDE5',
+            mintsoft: '#E6F5F0',
+            brand: {
+              DEFAULT: '#14B8A6', // teal suave
+              dark: '#0D9488',    // teal médio
+              deep: '#0F766E',    // hover
+              light: '#CCFBF1',
+            },
+            coral: {
+              DEFAULT: '#F97316', // coral/pêssego suave
+              hover: '#EA580C',
+              soft: '#FFF7ED',
+              border: '#FED7AA',
+              text: '#C2410C',
+            },
+            ink: {
+              DEFAULT: '#1E293B', // cinza-ardósia escuro
+              muted: '#64748B',   // secundário
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F2FAF7;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Melhora o toque em telas móveis */
+    button, input[type="checkbox"], label {
+      touch-action: manipulation;
+    }
+
+    /* Remove setinhas padrão de inputs numéricos */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Animação suave ao adicionar item ou abrir modal */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-item-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+
+    /* Sombras leves e modernas */
+    .card-shadow {
+      box-shadow: 0 2px 12px -2px rgba(13, 148, 136, 0.08), 0 1px 3px rgba(30, 41, 59, 0.04);
+    }
+
+    .footer-shadow {
+      box-shadow: 0 -6px 24px rgba(13, 148, 136, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-brand-dark to-brand text-white shadow-md">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Ícone SVG: Carrinho de compras + Calculadora -->
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ícone ListaCalc">
+            <!-- Carrinho -->
+            <path d="M9 16h7l5.5 23.5h26.5l5.5-17.5H20" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Corpo da calculadora dentro do cesto -->
+            <rect x="24" y="18" width="21" height="18" rx="3.5" fill="#FFFFFF"/>
+            <!-- Visor da calculadora -->
+            <rect x="27" y="21" width="15" height="4.5" rx="1.2" fill="#14B8A6"/>
+            <!-- Teclas -->
+            <circle cx="29.5" cy="29.5" r="1.6" fill="#F97316"/>
+            <circle cx="34.5" cy="29.5" r="1.6" fill="#0D9488"/>
+            <circle cx="39.5" cy="29.5" r="1.6" fill="#0D9488"/>
+            <circle cx="29.5" cy="33.3" r="1.6" fill="#0D9488"/>
+            <circle cx="34.5" cy="33.3" r="1.6" fill="#0D9488"/>
+            <circle cx="39.5" cy="33.3" r="1.6" fill="#F97316"/>
+            <!-- Rodas do carrinho -->
+            <circle cx="25" cy="48" r="4.2" fill="#FFF7ED"/>
+            <circle cx="44" cy="48" r="4.2" fill="#FFF7ED"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight leading-tight">ListaCalc</h1>
+          <p class="text-[11px] text-teal-50/90 font-medium">Compras e total em tempo real</p>
+        </div>
+      </div>
+
+      <!-- Botão Limpar Lista -->
+      <button
+        id="btnClearList"
+        type="button"
+        class="px-3.5 py-2 rounded-xl bg-white/18 hover:bg-white/30 active:scale-95 transition text-xs font-bold flex items-center gap-1.5 border border-white/25"
+        title="Limpar toda a lista"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span>Limpar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-3.5 pt-4 pb-36">
+
+    <!-- FORMULÁRIO DE ADIÇÃO -->
+    <section class="bg-white rounded-2xl border border-mintborder card-shadow p-4 mb-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-sm font-bold text-ink flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-brand/15 text-brand-dark flex items-center justify-center text-base font-extrabold">+</span>
+          Adicionar item
+        </span>
+
+        <!-- Seletor Unidade / Peso (Kg) -->
+        <div class="inline-flex p-1 rounded-xl bg-mintbg border border-mintborder" role="group" aria-label="Tipo de cobrança">
+          <button
+            type="button"
+            id="modeUnBtn"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-brand text-white shadow-sm"
+          >
+            Unidade
+          </button>
+          <button
+            type="button"
+            id="modeKgBtn"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-ink-muted hover:text-ink"
+          >
+            Peso (Kg)
+          </button>
+        </div>
+      </div>
+
+      <form id="addItemForm" class="space-y-3" autocomplete="off">
+        <!-- Nome do produto -->
+        <div>
+          <label for="itemName" class="sr-only">Nome do produto</label>
+          <input
+            id="itemName"
+            type="text"
+            enterkeyhint="done"
+            placeholder="Ex: Arroz, Leite, Café..."
+            required
+            class="w-full px-3.5 py-3 rounded-xl bg-mintbg/70 border border-mintborder text-sm font-medium text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
+          />
+        </div>
+
+        <!-- Campos de Preço e Quantidade/Peso -->
+        <div class="grid grid-cols-12 gap-2.5">
+          <div class="col-span-6">
+            <label id="priceLabel" for="itemPrice" class="block text-[11px] font-semibold text-ink-muted mb-1 ml-1">
+              Preço unit. (R$)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-muted">R$</span>
+              <input
+                id="itemPrice"
+                type="text"
+                inputmode="decimal"
+                enterkeyhint="done"
+                placeholder="0,00"
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-mintbg/70 border border-mintborder text-sm font-bold text-ink placeholder:text-ink-muted/50 focus:outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <div class="col-span-4">
+            <label id="qtyLabel" for="itemQty" class="block text-[11px] font-semibold text-ink-muted mb-1 ml-1">
+              Qtd.
+            </label>
+            <input
+              id="itemQty"
+              type="text"
+              inputmode="decimal"
+              enterkeyhint="done"
+              value="1"
+              placeholder="1"
+              class="w-full px-3 py-2.5 rounded-xl bg-mintbg/70 border border-mintborder text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
+            />
+          </div>
+
+          <div class="col-span-2 flex items-end">
+            <button
+              type="submit"
+              id="btnAddSubmit"
+              class="w-full h-[42px] rounded-xl bg-brand-dark hover:bg-brand-deep active:scale-95 text-white font-extrabold text-2xl flex items-center justify-center shadow-md shadow-brand/30 transition"
+              aria-label="Adicionar item à lista"
+              title="Adicionar item"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- Prévia em tempo real do subtotal ao digitar -->
+        <div id="addPreview" class="hidden text-xs font-semibold text-brand-dark bg-mintsoft border border-mintborder rounded-xl px-3 py-2 flex items-center justify-between">
+          <span id="addPreviewText">Subtotal deste item:</span>
+          <span id="addPreviewValue" class="font-extrabold text-sm">R$ 0,00</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESUMO RÁPIDO ACIMA DA LISTA -->
+    <div class="flex items-center justify-between px-1 mb-2.5">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-ink-muted">
+        Sua lista (<span id="listCountBadge">0</span>)
+      </h2>
+      <span class="text-[11px] font-medium text-ink-muted">
+        Toque fora para baixar o teclado
+      </span>
+    </div>
+
+    <!-- LISTA DE ITENS -->
+    <section id="itemsContainer" class="space-y-2.5" aria-live="polite">
+      <!-- Renderizado via JavaScript -->
+    </section>
+
+    <!-- ESTADO VAZIO -->
+    <div id="emptyState" class="hidden text-center py-12 px-6 bg-white/80 border border-dashed border-mintborder rounded-2xl">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-mintsoft flex items-center justify-center text-brand-dark">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-ink">Sua lista está vazia</h3>
+      <p class="text-xs text-ink-muted mt-1">Adicione itens por <strong>Unidade</strong> ou por <strong>Peso (Kg)</strong> acima para começar a calcular.</p>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ FIXO COM TOTAL PARCIAL -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-r from-brand-dark to-brand text-white footer-shadow border-t border-white/20">
+    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-teal-50 flex items-center gap-1.5">
+          <span>Total parcial</span>
+          <span class="inline-block w-2 h-2 rounded-full bg-coral shadow-sm"></span>
+        </div>
+        <div class="text-xs text-teal-50/90 font-medium mt-0.5">
+          <span id="footerItemCount">0 itens</span> • <span id="footerCheckedCount">0 no carrinho</span>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <div id="footerTotal" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums leading-none">
+          R$ 0,00
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONFIRMAÇÃO PERSONALIZADO -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl border border-mintborder animate-item-in">
+      <div class="w-11 h-11 rounded-xl bg-coral-soft text-coral flex items-center justify-center mb-3 border border-coral-border">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+      </div>
+      <h3 id="modalTitle" class="text-base font-bold text-ink">Confirmar ação</h3>
+      <p id="modalMessage" class="text-sm text-ink-muted mt-1.5 leading-relaxed">Tem certeza?</p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button
+          id="modalCancelBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl border border-mintborder text-sm font-semibold text-ink hover:bg-mintbg transition"
+        >
+          Cancelar
+        </button>
+        <button
+          id="modalConfirmBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-coral hover:bg-coral-hover text-white text-sm font-bold transition shadow-sm"
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK RÁPIDO -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="px-4 py-2 rounded-full bg-ink/90 text-white text-xs font-semibold shadow-lg whitespace-nowrap">
+      Item adicionado!
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ListaCalc - Lista de compras de mercado com calculadora em tempo real
+     * Paleta: Teal suave (#14B8A6 / #0D9488) + Coral/Pêssego (#F97316) + Fundo #F2FAF7
+     * Comportamento mobile: Recolhimento automático do teclado ao adicionar ou tocar fora.
+     */
+
+    const STORAGE_KEY = 'listacalc_items_v2';
+
+    // Itens de exemplo carregados apenas quando o localStorage estiver vazio
+    const DEFAULT_ITEMS = [
+      { id: 'ex-1', name: 'Arroz', mode: 'un', price: 2.99, qty: 2, checked: false },
+      { id: 'ex-2', name: 'Feijão', mode: 'un', price: 3.99, qty: 1, checked: false },
+      { id: 'ex-3', name: 'Laranja', mode: 'kg', price: 4.99, qty: 0.5, checked: false }
+    ];
+
+    let items = [];
+    let currentMode = 'un'; // 'un' ou 'kg'
+    let modalCallback = null;
+    let toastTimer = null;
+
+    // Referências de DOM
+    const modeUnBtn = document.getElementById('modeUnBtn');
+    const modeKgBtn = document.getElementById('modeKgBtn');
+    const priceLabel = document.getElementById('priceLabel');
+    const qtyLabel = document.getElementById('qtyLabel');
+    const itemNameInput = document.getElementById('itemName');
+    const itemPriceInput = document.getElementById('itemPrice');
+    const itemQtyInput = document.getElementById('itemQty');
+    const addItemForm = document.getElementById('addItemForm');
+    const addPreview = document.getElementById('addPreview');
+    const addPreviewText = document.getElementById('addPreviewText');
+    const addPreviewValue = document.getElementById('addPreviewValue');
+
+    const itemsContainer = document.getElementById('itemsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const listCountBadge = document.getElementById('listCountBadge');
+    const footerTotal = document.getElementById('footerTotal');
+    const footerItemCount = document.getElementById('footerItemCount');
+    const footerCheckedCount = document.getElementById('footerCheckedCount');
+    const btnClearList = document.getElementById('btnClearList');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    // Fecha o teclado do celular removendo o foco do input ativo
+    function dismissKeyboard() {
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+        active.blur();
+      }
+    }
+
+    // Recolhe o teclado ao tocar/clicar em qualquer área vazia fora dos inputs
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target;
+      if (
+        target.tagName !== 'INPUT' &&
+        target.tagName !== 'TEXTAREA' &&
+        target.tagName !== 'SELECT' &&
+        !target.closest('button')
+      ) {
+        dismissKeyboard();
+      }
+    });
+
+    // Converte string digitada (aceita vírgula ou ponto) para número seguro
+    function parseLocaleNumber(value) {
+      if (value === null || value === undefined) return 0;
+      const cleaned = String(value)
+        .trim()
+        .replace(/R\$/gi, '')
+        .replace(/\s+/g, '')
+        .replace(/\.(?=\d{3}(?:[,.]|$))/g, '')
+        .replace(',', '.');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) && num >= 0 ? num : 0;
+    }
+
+    // Formata número como moeda brasileira (ex: R$ 9,97)
+    function formatBRL(value) {
+      const safe = Number.isFinite(value) ? value : 0;
+      return safe.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Formata preço para exibir dentro do campo de input (ex: 4,99)
+    function formatInputDecimal(value, decimals = 2) {
+      const safe = Number.isFinite(value) ? value : 0;
+      return safe.toFixed(decimals).replace('.', ',');
+    }
+
+    // Formata peso em kg de forma amigável (ex: 0,5 ou 1,25)
+    function formatWeight(value) {
+      const safe = Number.isFinite(value) ? value : 0;
+      return Number(safe.toFixed(3)).toString().replace('.', ',');
+    }
+
+    // Carrega dados do localStorage com tratamento de erro
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          items = [...DEFAULT_ITEMS];
+          saveItems();
+        } else {
+          const parsed = JSON.parse(raw);
+          items = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (err) {
+        console.error('Erro ao ler localStorage:', err);
+        items = [...DEFAULT_ITEMS];
+      }
+    }
+
+    // Salva lista no localStorage
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.error('Erro ao salvar localStorage:', err);
+      }
+    }
+
+    // Exibe mensagem rápida (toast)
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // Abre modal de confirmação personalizado
+    function openConfirmModal(title, message, onConfirm, confirmLabel = 'Confirmar') {
+      dismissKeyboard();
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalConfirmBtn.textContent = confirmLabel;
+      modalCallback = onConfirm;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    // Alterna entre modo Unidade e Peso (Kg) no formulário de adição
+    function setMode(mode) {
+      currentMode = mode;
+      if (mode === 'un') {
+        modeUnBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-brand text-white shadow-sm';
+        modeKgBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-ink-muted hover:text-ink';
+        priceLabel.textContent = 'Preço unit. (R$)';
+        qtyLabel.textContent = 'Qtd.';
+        itemQtyInput.value = '1';
+        itemQtyInput.placeholder = '1';
+        itemNameInput.placeholder = 'Ex: Arroz, Leite, Café...';
+      } else {
+        modeKgBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-coral text-white shadow-sm';
+        modeUnBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-ink-muted hover:text-ink';
+        priceLabel.textContent = 'Preço do Kg (R$/kg)';
+        qtyLabel.textContent = 'Peso (kg)';
+        itemQtyInput.value = '0,5';
+        itemQtyInput.placeholder = '0,5';
+        itemNameInput.placeholder = 'Ex: Laranja, Banana, Carne...';
+      }
+      updateAddPreview();
+    }
+
+    // Atualiza a prévia de subtotal no formulário de adição
+    function updateAddPreview() {
+      const price = parseLocaleNumber(itemPriceInput.value);
+      const qty = parseLocaleNumber(itemQtyInput.value);
+      if (price > 0 && qty > 0) {
+        const sub = price * qty;
+        addPreviewText.textContent = currentMode === 'kg'
+          ? `${formatWeight(qty)} kg × ${formatBRL(price)}/kg =`
+          : `${qty} un × ${formatBRL(price)} =`;
+        addPreviewValue.textContent = formatBRL(sub);
+        addPreview.className = currentMode === 'kg'
+          ? 'text-xs font-semibold text-coral-text bg-coral-soft border border-coral-border rounded-xl px-3 py-2 flex items-center justify-between'
+          : 'text-xs font-semibold text-brand-dark bg-mintsoft border border-mintborder rounded-xl px-3 py-2 flex items-center justify-between';
+      } else {
+        addPreview.classList.add('hidden');
+      }
+    }
+
+    // Atualiza somente os totais no rodapé e badge
+    function updateTotalsOnly() {
+      let total = 0;
+      let checkedCount = 0;
+
+      for (const item of items) {
+        total += (Number(item.price) || 0) * (Number(item.qty) || 0);
+        if (item.checked) checkedCount++;
+      }
+
+      listCountBadge.textContent = items.length;
+      footerTotal.textContent = formatBRL(total);
+      footerItemCount.textContent = items.length === 1 ? '1 item' : `${items.length} itens`;
+      footerCheckedCount.textContent = `${checkedCount} no carrinho`;
+    }
+
+    // Escapa HTML para segurança
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Renderiza toda a lista de compras
+    function renderList() {
+      itemsContainer.innerHTML = '';
+
+      if (items.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+
+        items.forEach((item) => {
+          const subtotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+          const isKg = item.mode === 'kg';
+
+          const card = document.createElement('article');
+          card.className = `bg-white rounded-2xl border ${item.checked ? 'border-brand/35 bg-mintsoft/50' : 'border-mintborder'} card-shadow p-3.5 transition animate-item-in`;
+          card.dataset.id = item.id;
+
+          card.innerHTML = `
+            <div class="flex items-start gap-3">
+              <!-- Checkbox de item no carrinho -->
+              <label class="mt-0.5 relative flex items-center cursor-pointer shrink-0 p-1 -m-1">
+                <input
+                  type="checkbox"
+                  class="item-check peer sr-only"
+                  ${item.checked ? 'checked' : ''}
+                  aria-label="Marcar ${escapeHTML(item.name)} como no carrinho"
+                />
+                <span class="w-6 h-6 rounded-lg border-2 border-mintborder bg-mintbg peer-checked:bg-brand peer-checked:border-brand flex items-center justify-center transition">
+                  <svg class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </span>
+              </label>
+
+              <!-- Conteúdo do card -->
+              <div class="flex-1 min-w-0">
+                <!-- Linha superior: Nome, badge e excluir -->
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <h3 class="item-title text-base font-bold truncate ${item.checked ? 'line-through text-ink-muted/65' : 'text-ink'}">
+                      ${escapeHTML(item.name)}
+                    </h3>
+                    <span class="shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide ${
+                      isKg
+                        ? 'bg-coral-soft text-coral-text border border-coral-border'
+                        : 'bg-mintsoft text-brand-dark border border-mintborder'
+                    }">
+                      ${isKg ? 'KG' : 'UN'}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="item-delete p-1.5 -m-1.5 rounded-lg text-ink-muted/55 hover:text-red-500 hover:bg-red-50 transition"
+                    aria-label="Remover ${escapeHTML(item.name)}"
+                    title="Excluir item"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Linha inferior: Preço editável + Controle (-/+ ou Peso) + Subtotal -->
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <!-- Campo de preço editável -->
+                    <div class="flex items-center bg-mintbg border border-mintborder rounded-xl px-2 py-1 focus-within:ring-2 focus-within:ring-brand focus-within:bg-white transition">
+                      <span class="text-[11px] font-bold text-ink-muted mr-1">R$</span>
+                      <input
+                        type="text"
+                        inputmode="decimal"
+                        enterkeyhint="done"
+                        class="item-price-input w-14 bg-transparent text-sm font-bold text-ink focus:outline-none tabular-nums"
+                        value="${formatInputDecimal(item.price, 2)}"
+                        aria-label="Preço de ${escapeHTML(item.name)}"
+                      />
+                      ${isKg ? '<span class="text-[10px] font-bold text-coral-text ml-0.5">/kg</span>' : ''}
+                    </div>
+
+                    ${
+                      isKg
+                        ? `
+                          <!-- Campo de peso editável em kg -->
+                          <div class="flex items-center bg-coral-soft border border-coral-border rounded-xl px-2 py-1 focus-within:ring-2 focus-within:ring-coral focus-within:bg-white transition">
+                            <input
+                              type="text"
+                              inputmode="decimal"
+                              enterkeyhint="done"
+                              class="item-weight-input w-12 bg-transparent text-sm font-bold text-center text-coral-text focus:outline-none tabular-nums"
+                              value="${formatWeight(item.qty)}"
+                              aria-label="Peso em kg de ${escapeHTML(item.name)}"
+                            />
+                            <span class="text-[11px] font-bold text-coral-text ml-0.5">kg</span>
+                          </div>
+                        `
+                        : `
+                          <!-- Botões - e + para Unidade -->
+                          <div class="inline-flex items-center bg-mintbg border border-mintborder rounded-xl p-0.5">
+                            <button
+                              type="button"
+                              class="btn-dec w-9 h-8 rounded-lg bg-white hover:bg-mintsoft active:scale-90 text-brand-dark font-extrabold text-lg flex items-center justify-center shadow-sm transition"
+                              aria-label="Diminuir quantidade de ${escapeHTML(item.name)}"
+                            >−</button>
+                            <span class="item-qty-display w-8 text-center text-sm font-extrabold text-ink tabular-nums">${item.qty}</span>
+                            <button
+                              type="button"
+                              class="btn-inc w-9 h-8 rounded-lg bg-brand hover:bg-brand-dark active:scale-90 text-white font-extrabold text-lg flex items-center justify-center shadow-sm transition"
+                              aria-label="Aumentar quantidade de ${escapeHTML(item.name)}"
+                            >+</button>
+                          </div>
+                        `
+                    }
+                  </div>
+
+                  <!-- Subtotal individual -->
+                  <div class="text-right ml-auto">
+                    <span class="item-subtotal text-sm font-extrabold text-brand-dark tabular-nums">
+                      ${formatBRL(subtotal)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Eventos do card
+          const checkbox = card.querySelector('.item-check');
+          const titleEl = card.querySelector('.item-title');
+          const deleteBtn = card.querySelector('.item-delete');
+          const priceInput = card.querySelector('.item-price-input');
+          const subtotalEl = card.querySelector('.item-subtotal');
+
+          // Marcar/desmarcar no carrinho
+          checkbox.addEventListener('change', () => {
+            dismissKeyboard();
+            item.checked = checkbox.checked;
+            if (item.checked) {
+              titleEl.classList.add('line-through', 'text-ink-muted/65');
+              titleEl.classList.remove('text-ink');
+              card.classList.add('border-brand/35', 'bg-mintsoft/50');
+              card.classList.remove('border-mintborder');
+            } else {
+              titleEl.classList.remove('line-through', 'text-ink-muted/65');
+              titleEl.classList.add('text-ink');
+              card.classList.remove('border-brand/35', 'bg-mintsoft/50');
+              card.classList.add('border-mintborder');
+            }
+            saveItems();
+            updateTotalsOnly();
+          });
+
+          // Excluir item
+          deleteBtn.addEventListener('click', () => {
+            dismissKeyboard();
+            items = items.filter((i) => i.id !== item.id);
+            saveItems();
+            renderList();
+            showToast('Item removido');
+          });
+
+          // Edição de preço em tempo real + fechar teclado no Enter
+          priceInput.addEventListener('input', () => {
+            item.price = parseLocaleNumber(priceInput.value);
+            subtotalEl.textContent = formatBRL(item.price * item.qty);
+            saveItems();
+            updateTotalsOnly();
+          });
+
+          priceInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              dismissKeyboard();
+            }
+          });
+
+          priceInput.addEventListener('blur', () => {
+            priceInput.value = formatInputDecimal(item.price, 2);
+          });
+
+          if (isKg) {
+            // Edição de peso (kg) em tempo real + fechar teclado no Enter
+            const weightInput = card.querySelector('.item-weight-input');
+            weightInput.addEventListener('input', () => {
+              item.qty = parseLocaleNumber(weightInput.value);
+              subtotalEl.textContent = formatBRL(item.price * item.qty);
+              saveItems();
+              updateTotalsOnly();
+            });
+            weightInput.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                dismissKeyboard();
+              }
+            });
+            weightInput.addEventListener('blur', () => {
+              weightInput.value = formatWeight(item.qty);
+            });
+          } else {
+            // Botões - e + para unidade
+            const btnDec = card.querySelector('.btn-dec');
+            const btnInc = card.querySelector('.btn-inc');
+            const qtyDisplay = card.querySelector('.item-qty-display');
+
+            btnInc.addEventListener('click', () => {
+              dismissKeyboard();
+              item.qty = (Number(item.qty) || 0) + 1;
+              qtyDisplay.textContent = item.qty;
+              subtotalEl.textContent = formatBRL(item.price * item.qty);
+              saveItems();
+              updateTotalsOnly();
+            });
+
+            btnDec.addEventListener('click', () => {
+              dismissKeyboard();
+              if (item.qty > 1) {
+                item.qty = item.qty - 1;
+                qtyDisplay.textContent = item.qty;
+                subtotalEl.textContent = formatBRL(item.price * item.qty);
+                saveItems();
+                updateTotalsOnly();
+              } else {
+                openConfirmModal(
+                  'Remover item?',
+                  `Deseja remover "${item.name}" da sua lista de compras?`,
+                  () => {
+                    items = items.filter((i) => i.id !== item.id);
+                    saveItems();
+                    renderList();
+                    showToast('Item removido');
+                  },
+                  'Remover'
+                );
+              }
+            });
+          }
+
+          itemsContainer.appendChild(card);
+        });
+      }
+
+      updateTotalsOnly();
+    }
+
+    // Eventos globais
+    modeUnBtn.addEventListener('click', () => {
+      dismissKeyboard();
+      setMode('un');
+    });
+
+    modeKgBtn.addEventListener('click', () => {
+      dismissKeyboard();
+      setMode('kg');
+    });
+
+    itemPriceInput.addEventListener('input', updateAddPreview);
+    itemQtyInput.addEventListener('input', updateAddPreview);
+
+    // Pressionar Enter em qualquer input do formulário fecha o teclado (ou envia se já tiver nome)
+    [itemNameInput, itemPriceInput, itemQtyInput].forEach((input) => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (itemNameInput.value.trim()) {
+            addItemForm.requestSubmit();
+          } else {
+            dismissKeyboard();
+          }
+        }
+      });
+    });
+
+    addItemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = itemNameInput.value.trim();
+      if (!name) {
+        itemNameInput.focus();
+        return;
+      }
+
+      const price = parseLocaleNumber(itemPriceInput.value);
+      let qty = parseLocaleNumber(itemQtyInput.value);
+      if (qty <= 0) {
+        qty = currentMode === 'kg' ? 0.5 : 1;
+      }
+
+      const newItem = {
+        id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name,
+        mode: currentMode,
+        price,
+        qty,
+        checked: false
+      };
+
+      items.unshift(newItem);
+      saveItems();
+      renderList();
+
+      // Reseta formulário mantendo o modo atual
+      itemNameInput.value = '';
+      itemPriceInput.value = '';
+      itemQtyInput.value = currentMode === 'kg' ? '0,5' : '1';
+      addPreview.classList.add('hidden');
+
+      // Fecha o teclado automaticamente para liberar a visualização da lista
+      dismissKeyboard();
+      showToast(`"${name}" adicionado!`);
+    });
+
+    btnClearList.addEventListener('click', () => {
+      dismissKeyboard();
+      if (items.length === 0) {
+        showToast('A lista já está vazia');
+        return;
+      }
+      openConfirmModal(
+        'Limpar toda a lista?',
+        'Todos os itens serão apagados para você começar uma nova compra.',
+        () => {
+          items = [];
+          saveItems();
+          renderList();
+          showToast('Lista limpa!');
+        },
+        'Limpar tudo'
+      );
+    });
+
+    modalCancelBtn.addEventListener('click', closeConfirmModal);
+    modalConfirmBtn.addEventListener('click', () => {
+      const cb = modalCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeConfirmModal();
+    });
+
+    // Inicialização
+    loadItems();
+    renderList();
+  </script>
+</body>
+</html>
+```
