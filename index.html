@@ -392,7 +392,6 @@
         .replace(/\s+/g, '')
         .replace(/\./g, '')
         .replace(',', '.');
-      // Fallback caso o usuário use ponto como decimal (ex: 4.99)
       if (!String(value).includes(',') && String(value).includes('.')) {
         const direct = parseFloat(String(value).replace(/[^\d.]/g, ''));
         return isNaN(direct) ? 0 : direct;
@@ -407,6 +406,10 @@
 
     function formatQty(val) {
       return Number(val).toString().replace('.', ',');
+    }
+
+    function formatPriceInput(val) {
+      return (Number(val) || 0).toFixed(2).replace('.', ',');
     }
 
     function showToast(msg) {
@@ -540,18 +543,29 @@
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
-            <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
-              <input type="checkbox" ${item.checked ? 'checked' : ''} data-action="toggle" data-id="${item.id}" class="mt-0.5 w-5 h-5 rounded-md accent-brand-dark shrink-0 cursor-pointer"/>
-              <div class="min-w-0">
+            <div class="flex items-start gap-2.5 flex-1 min-w-0">
+              <input type="checkbox" ${item.checked ? 'checked' : ''} data-action="toggle" data-id="${item.id}" class="mt-0.5 w-5 h-5 rounded-md accent-brand-dark shrink-0 cursor-pointer" aria-label="Marcar ${item.name}"/>
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-sm font-bold text-ink truncate ${item.checked ? 'line-through text-ink-muted' : ''}">${item.name}</span>
                   ${badge}
                 </div>
-                <div class="text-[11px] text-ink-muted font-medium mt-0.5">
-                  ${item.mode === 'kg' ? `${formatBRL(item.price)} / kg` : `${formatBRL(item.price)} cada`}
+                <div class="flex items-center gap-1 mt-1">
+                  <span class="text-[11px] font-semibold text-ink-muted">R$</span>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    enterkeyhint="done"
+                    value="${formatPriceInput(item.price)}"
+                    data-action="price"
+                    data-id="${item.id}"
+                    class="w-20 px-2 py-0.5 rounded-lg bg-mintbg border border-mintborder text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-brand focus:bg-white transition"
+                    aria-label="Editar preço de ${item.name}"
+                  />
+                  <span class="text-[11px] text-ink-muted font-medium">${item.mode === 'kg' ? '/ kg' : 'cada'}</span>
                 </div>
               </div>
-            </label>
+            </div>
 
             <button type="button" data-action="remove" data-id="${item.id}" class="p-1.5 rounded-lg text-ink-muted/70 hover:text-coral hover:bg-coral-soft transition" aria-label="Remover ${item.name}">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -646,6 +660,12 @@
           saveItems();
           renderItems();
         }
+      } else if (action === 'price') {
+        const p = parseLocaleNumber(el.value);
+        items[idx].price = p >= 0 ? p : 0;
+        saveItems();
+        renderItems();
+        showToast('Preço atualizado!');
       }
     });
 
